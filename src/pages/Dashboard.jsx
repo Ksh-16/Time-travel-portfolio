@@ -1,88 +1,119 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { projects } from "../data/projects";
 import { certifications } from "../data/certifications";
 import { experience } from "../data/experience";
-import Typewriter from "../components/Typewriter";
 import GitHubActivity from "../components/GitHubActivity";
 
-// The 3D scene loads as its own chunk, so other pages don't pay for it.
 const HeroBackground = lazy(() => import("../components/HeroBackground"));
 
-// Hero background scene (see heroScenes.js)
-const HERO_3D = "orbit";
+function ProjectCover({ project, index }) {
+  return (
+    <div className={`project-cover cover-${index + 1}`} aria-hidden="true">
+      {project.image ? (
+        <img src={project.image} alt="" />
+      ) : (
+        <>
+          <span className="cover-index">FIELD NOTE / {String(index + 1).padStart(2, "0")}</span>
+          <span className="cover-title">{project.title}</span>
+          <span className="cover-rule" />
+          <span className="cover-stack">{project.stack.slice(0, 3).join(" · ")}</span>
+        </>
+      )}
+    </div>
+  );
+}
 
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-};
-const rise = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-const portals = [
-  { to: "/about", year: "Year Zero", title: "About", text: "Where the journey began." },
-  { to: "/experience", year: "The Timeline", title: "Experience", text: "Simulations, hackathons, open source." },
-  { to: "/projects", year: "Artifacts", title: "Projects", text: "Things I've built along the way." },
-  { to: "/certifications", year: "Relics", title: "Certifications", text: "Credentials collected." },
-  { to: "/contact", year: "Return Portal", title: "Contact", text: "Send a message across time." },
-];
-   const roles = ["React frontend", "Web Dev", "Data analytics", "Open source"];
 export default function Dashboard() {
+  const featured = projects.slice(0, 3);
   const stats = [
-    { num: projects.length, label: "Projects" },
-    { num: experience.length, label: "Eras" },
-    { num: certifications.length, label: "Certifications" },
+    { value: projects.length, label: "Projects" },
+    { value: experience.length, label: "Experiences" },
+    { value: certifications.length, label: "Credentials" },
   ];
 
   return (
     <div className="page dashboard">
       <section className="hero hero-stage">
         <Suspense fallback={null}>
-          <HeroBackground variant={HERO_3D} />
+          <HeroBackground variant="orbit" />
         </Suspense>
-
-        <motion.div className="hero-content" variants={stagger} initial="hidden" animate="show">
-          <motion.p variants={rise} className="mono contact-eyebrow">
-            <span className="pulse-dot" /> Time machine · Online
-          </motion.p>
-          <motion.h1 variants={rise}>
-            Hi, I'm <span>Kanishka</span>.
-          </motion.h1>
-          <motion.p variants={rise} className="page-lead" style={{ marginTop: "1rem" }}>
-            Student developer into <strong><Typewriter words={roles} /></strong>.
-            Scroll through my timeline, one era at a time.
-          </motion.p>
-          <motion.div variants={rise} style={{ display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
-            <Link to="/projects" className="btn">View projects</Link>
-            <Link to="/experience" className="btn ghost">Start the journey</Link>
-            <a href="/Kanishka-Resume.pdf" download className="btn ghost">Download resume</a>
-          </motion.div>
-        </motion.div>
+        <div className="hero-content">
+          <p className="eyebrow"><span className="pulse-dot" /> Kanishka Sharma <span className="eyebrow-divider">/</span> Developer in progress</p>
+          <h1>I build for the<br /><em>curious</em> and the useful.</h1>
+          <p className="hero-copy">
+            Computer science student exploring software engineering, thoughtful interfaces,
+            and the systems that make them work.
+          </p>
+          <div className="hero-actions">
+            <Link to="/projects" className="btn">Explore selected work <span aria-hidden="true">↗</span></Link>
+            <a href="/Kanishka-Resume.pdf" className="text-link" download>Resume <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="hero-meta">
+            <span className="mono">Based in India</span>
+            <span className="mono">CSE · 2025—2029</span>
+          </div>
+        </div>
+        <p className="hero-side-note mono">A work in progress,<br />by design.</p>
       </section>
 
-      <section className="stats">
-        {stats.map((s) => (
-          <div key={s.label} className="card stat">
-            <div className="num">{s.num}</div>
-            <p className="mono">{s.label}</p>
+      <section className="stats-strip" aria-label="Portfolio overview">
+        {stats.map((stat) => (
+          <div className="stat-item" key={stat.label}>
+            <span className="stat-value">{String(stat.value).padStart(2, "0")}</span>
+            <span className="stat-label">{stat.label}</span>
           </div>
         ))}
+        <p className="stats-note">Learning by making things that solve real problems.</p>
       </section>
 
-      <p className="mono" style={{ marginBottom: "1rem" }}>Choose your destination</p>
-      <section className="grid">
-        {portals.map((p) => (
-          <Link key={p.to} to={p.to} className="card portal">
-            <span className="mono year">{p.year}</span>
-            <h3>{p.title}</h3>
-            <p style={{ color: "var(--text-muted)" }}>{p.text}</p>
-          </Link>
-        ))}
+      <section className="home-work">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">A few things I’ve made</p>
+            <h2>Selected work<span className="heading-period">.</span></h2>
+          </div>
+          <Link to="/projects" className="text-link">All projects <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className="featured-projects">
+          {featured.map((project, index) => (
+            <article className={`featured-project${index === 0 ? " featured-project-lead" : ""}`} key={project.id}>
+              <Link to={`/projects/${project.id}`} className="project-cover-link" aria-label={`Read the ${project.title} case study`}>
+                <ProjectCover project={project} index={index} />
+              </Link>
+              <div className="featured-project-copy">
+                <p className="mono">{project.year} <span>·</span> {project.category}</p>
+                <h3><Link to={`/projects/${project.id}`}>{project.title}</Link></h3>
+                <p>{project.summary}</p>
+                <Link to={`/projects/${project.id}`} className="text-link">Read case study <span aria-hidden="true">↗</span></Link>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
+
+      <section className="home-about">
+        <p className="eyebrow">A little context</p>
+        <div className="home-about-copy">
+          <h2>Still learning.<br /><em>Always building.</em></h2>
+          <div>
+            <p>
+              I’m a CSE student who learns best by taking an idea from first sketch
+              to something people can use. My interests currently sit between backend
+              engineering, data, and the details that make a product feel right.
+            </p>
+            <Link to="/about" className="text-link">More about me <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </section>
+
       <GitHubActivity />
+
+      <section className="home-contact">
+        <p className="eyebrow">Have something in mind?</p>
+        <h2>Good work starts<br />with a conversation.</h2>
+        <Link to="/contact" className="btn">Get in touch <span aria-hidden="true">↗</span></Link>
+      </section>
     </div>
   );
 }
