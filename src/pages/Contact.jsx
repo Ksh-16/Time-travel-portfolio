@@ -1,20 +1,11 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 // Formspree endpoint that receives messages by email.
 // If it's ever left empty, the form falls back to opening the visitor's email app.
 const FORMSPREE_URL = "https://formspree.io/f/xdeejvdy";
 const EMAIL = "k.sharma16062007@gmail.com";
 const MAX_MESSAGE = 1000;
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-};
-const rise = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
 
 const Icon = {
   mail: (
@@ -75,6 +66,15 @@ export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [length, setLength] = useState(0);
   const [copied, setCopied] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const stagger = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduceMotion ? 0 : 0.09, delayChildren: reduceMotion ? 0 : 0.1 } },
+  };
+  const rise = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
+    show: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.5, ease: "easeOut" } },
+  };
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -119,28 +119,18 @@ export default function Contact() {
 
   return (
     <div className="page contact">
-      {/* decorative "time portal" */}
-      <div className="portal-rings" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <i />
-      </div>
-
       <motion.div className="contact-grid" variants={stagger} initial="hidden" animate="show">
-        {/* ---------- left: intro + channels ---------- */}
         <div className="contact-intro">
-          <motion.p variants={rise} className="mono contact-eyebrow">
+          <motion.p variants={rise} className="eyebrow">
             <span className="pulse-dot" /> Return portal · Open
           </motion.p>
 
           <motion.h1 variants={rise} className="page-title contact-title">
-            Let&apos;s open a <span>portal</span>.
+            Let’s make<br /><em>something matter.</em>
           </motion.h1>
 
-          <motion.p variants={rise} className="page-lead">
-            Have an idea, an opportunity, or just want to say hi? Send a message across time
-            and I&apos;ll write back.
+          <motion.p variants={rise} className="page-lead contact-lead">
+            Have a project, opportunity, or a question? I’d be glad to hear from you.
           </motion.p>
 
           <motion.div variants={rise} className="channel-list">
@@ -148,7 +138,7 @@ export default function Contact() {
               <a className="channel-main" href={`mailto:${EMAIL}`}>
                 <span className="channel-icon">{Icon.mail}</span>
                 <span className="channel-text">
-                  <span className="mono">Email</span>
+                  <span className="mono">Write directly</span>
                   <strong>{EMAIL}</strong>
                 </span>
               </a>
@@ -184,7 +174,6 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        {/* ---------- right: transmission form ---------- */}
         <motion.div variants={rise} className="transmit-wrap">
           <div className="transmit">
             <AnimatePresence mode="wait" initial={false}>
@@ -193,17 +182,14 @@ export default function Contact() {
                   key="sent"
                   className="sent"
                   role="status"
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut" }}
                 >
                   <div className="sent-badge">{Icon.check}</div>
-                  <h2>Transmission received</h2>
-                  <p>
-                    Thank you. Your message has travelled safely across time, and I&apos;ll reply
-                    soon.
-                  </p>
+                  <h2>Message received.</h2>
+                  <p>Thanks for reaching out. I’ll get back to you as soon as I can.</p>
                   <button className="btn ghost" type="button" onClick={() => setStatus("idle")}>
                     Send another
                   </button>
@@ -216,10 +202,10 @@ export default function Contact() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
                 >
                   <div className="transmit-head">
-                    <p className="mono">New transmission</p>
+                    <p className="mono">Send a note</p>
                     <span className="transmit-dots" aria-hidden="true">
                       <i />
                       <i />
@@ -281,9 +267,7 @@ export default function Contact() {
                         <span className="spinner" aria-hidden="true" /> Sending…
                       </>
                     ) : (
-                      <>
-                        Send transmission {Icon.send}
-                      </>
+                      <>Send message {Icon.send}</>
                     )}
                   </button>
 
