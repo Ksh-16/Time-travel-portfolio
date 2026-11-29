@@ -4,6 +4,7 @@ export default function PageTransition({ children }) {
   const reduce = useReducedMotion();
   return (
     <motion.main
+      className="page-transition"
       initial={{ opacity: 0, y: reduce ? 0 : 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
