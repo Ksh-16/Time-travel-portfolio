@@ -1,34 +1,28 @@
-import { motion } from "framer-motion";
 import { experience } from "../data/experience";
 
 export default function Experience() {
   return (
-    <div className="page">
-      <p className="mono">The timeline</p>
-      <h1 className="page-title">Experience</h1>
-      <p className="page-lead">Each stop is an era. Scroll to travel forward in time.</p>
-
-      <div className="timeline">
-        {experience.map((e) => (
-          <motion.div
-            key={e.id}
-            className="timeline-item"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="mono">{e.period}</span>
-            <h3>{e.title}</h3>
-            <p style={{ color: "var(--accent)", fontWeight: 600 }}>{e.place}</p>
+    <div className="page experience-page">
+      <header className="page-intro">
+        <p className="eyebrow">Selected experience</p>
+        <h1 className="page-title">Time spent<br /><em>learning by doing.</em></h1>
+        <p className="page-lead">Simulations, community, and opportunities to work through real problems.</p>
+      </header>
+      <section className="experience-list" aria-label="Experience timeline">
+        {experience.map((item, index) => (
+          <article className="experience-entry" key={item.id}>
+            <div className="experience-index mono">{String(index + 1).padStart(2, "0")}</div>
+            <div className="experience-main">
+              <p className="mono">{item.period}{item.mode && ` · ${item.mode}`}</p>
+              <h2>{item.title}</h2>
+              <p className="experience-place">{item.place}</p>
+            </div>
             <ul>
-              {e.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
+              {item.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
-          </motion.div>
+          </article>
         ))}
-      </div>
+      </section>
     </div>
   );
 }
