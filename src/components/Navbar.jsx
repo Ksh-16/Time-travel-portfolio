@@ -15,38 +15,38 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
-        Kanishka
+        Kanishka<span className="brand-period">.</span>
       </NavLink>
-      
-        
-      <ul className={open ? "open" : ""}>
-        {links.map((l) => (
-          <li key={l.to}>
+      <ul id="site-navigation" className={`navbar-links${open ? " open" : ""}`}>
+        {links.map((link) => (
+          <li key={link.to}>
             <NavLink
-              to={l.to}
-              end={l.to === "/"}
+              to={link.to}
+              end={link.to === "/"}
               className={({ isActive }) => `link${isActive ? " active" : ""}`}
               onClick={() => setOpen(false)}
             >
-              {l.label}
+              {link.label}
             </NavLink>
           </li>
         ))}
       </ul>
-               <div className="nav-actions">
-           <ThemeToggle />
-           <button
-             className="menu-toggle"
-             aria-label="Toggle menu"
-             aria-expanded={open}
-             onClick={() => setOpen((o) => !o)}
-           >
-             {open ? "Close" : "Menu"}
-           </button>
-         </div>
-       
+      <div className="nav-actions">
+        <ThemeToggle />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span>{open ? "Close" : "Menu"}</span>
+          <span className="menu-icon" aria-hidden="true">{open ? "−" : "+"}</span>
+        </button>
+      </div>
     </nav>
   );
 }
