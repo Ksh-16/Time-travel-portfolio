@@ -63,12 +63,19 @@ export default function GitHubActivity() {
   }, [repos]);
 
   return (
-    <section style={{ marginTop: "3rem" }}>
-      <p className="mono" style={{ marginBottom: "0.4rem" }}>Live from GitHub</p>
-      <h2 style={{ marginBottom: "1rem" }}>Latest activity</h2>
+    <section className="github-section">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">From the workshop</p>
+          <h2>Recent repositories<span className="heading-period">.</span></h2>
+        </div>
+        <a className="text-link" href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer">
+          GitHub profile <span aria-hidden="true">↗</span>
+        </a>
+      </div>
 
       {error && (
-        <p style={{ color: "var(--text-muted)" }}>
+        <p className="github-message" role="status">
           Couldn't load repositories right now.{" "}
           <a href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer">
             View my GitHub →
@@ -77,44 +84,31 @@ export default function GitHubActivity() {
       )}
 
       {!repos && !error && (
-        <p className="mono" style={{ color: "var(--text-muted)" }}>Loading repositories…</p>
+        <p className="github-message mono" role="status">Loading repositories…</p>
       )}
 
       {repos && repos.length === 0 && (
-        <p style={{ color: "var(--text-muted)" }}>No public repositories yet.</p>
+        <p className="github-message">No public repositories yet.</p>
       )}
 
       {repos && repos.length > 0 && (
-        <div className="grid">
+        <div className="github-list">
           {repos.map((r) => (
             <a
               key={r.id}
               href={r.url}
               target="_blank"
               rel="noreferrer"
-              className="card portal"
+              className="github-repo"
             >
-              <span className="mono year">
-                Updated {formatDate(r.pushed)}
-              </span>
-              <h3>{r.name}</h3>
-              <p style={{ color: "var(--text-muted)", marginBottom: "0.8rem" }}>
-                {r.description || "No description yet."}
-              </p>
-              <div>
-                {r.language && <span className="tag">{r.language}</span>}
-                {r.stars > 0 && <span className="tag">★ {r.stars}</span>}
-              </div>
+              <span className="mono">Updated {formatDate(r.pushed)}</span>
+              <h3>{r.name}<span aria-hidden="true">↗</span></h3>
+              <p>{r.description || "No description yet."}</p>
+              <span className="github-language">{r.language || "Repository"}{r.stars > 0 && ` · ${r.stars} stars`}</span>
             </a>
           ))}
         </div>
       )}
-
-      <p style={{ marginTop: "1.2rem" }}>
-        <a href={`https://github.com/${USERNAME}`} target="_blank" rel="noreferrer">
-          See everything on GitHub →
-        </a>
-      </p>
     </section>
   );
 }
