@@ -7,58 +7,50 @@ export default function ProjectDetail() {
 
   if (!p) {
     return (
-      <div className="page">
-        <h1 className="page-title">Artifact not found</h1>
-        <p className="page-lead">No project with that id exists in this era.</p>
-        <Link to="/projects" className="btn">← All projects</Link>
+      <div className="page project-detail">
+        <p className="eyebrow">Not in this archive</p>
+        <h1 className="page-title">Project not found.</h1>
+        <p className="page-lead">There isn’t a project with that address.</p>
+        <Link to="/projects" className="text-link">← Back to projects</Link>
       </div>
     );
   }
 
   return (
-    <div className="page">
-      <Link to="/projects" className="mono">← All projects</Link>
-      <p className="mono" style={{ marginTop: "1.2rem" }}>{p.year} · {p.category}</p>
-      <h1 className="page-title">{p.title}</h1>
-      <p className="page-lead">{p.summary}</p>
+    <div className="page project-detail">
+      <Link to="/projects" className="text-link back-link">← All projects</Link>
+      <header className="detail-intro">
+        <p className="eyebrow">{p.year} <span>·</span> {p.category}</p>
+        <h1 className="page-title">{p.title}<span className="heading-period">.</span></h1>
+        <p className="page-lead">{p.summary}</p>
+      </header>
 
-      {p.image && (
-        <img
-          src={p.image}
-          alt={`${p.title} screenshot`}
-          style={{ width: "100%", borderRadius: "16px", margin: "1.5rem 0" }}
-        />
+      {p.image ? (
+        <figure className="detail-image"><img src={p.image} alt={`${p.title} project`} /></figure>
+      ) : (
+        <div className="detail-cover">
+          <span className="mono">PROJECT FILE / {p.year}</span>
+          <span>{p.title}</span>
+          <span className="mono">{p.stack.slice(0, 4).join(" · ")}</span>
+        </div>
       )}
 
-      <div className="card" style={{ marginTop: "1.5rem" }}>
-        {p.role && (
-          <>
-            <p className="mono">My role</p>
-            <p style={{ marginBottom: "1.2rem" }}>{p.role}</p>
-          </>
-        )}
-        {p.problem && (
-          <>
-            <p className="mono">The problem</p>
-            <p style={{ marginBottom: "1.2rem" }}>{p.problem}</p>
-          </>
-        )}
-        {p.highlights && (
-          <>
-            <p className="mono">Highlights</p>
-            <ul style={{ margin: "0.4rem 0 1.2rem 1.1rem", listStyle: "disc" }}>
-              {p.highlights.map((h) => <li key={h}>{h}</li>)}
-            </ul>
-          </>
-        )}
-        <p className="mono">Stack</p>
-        <div style={{ marginTop: "0.4rem" }}>
-          {p.stack.map((s) => <span key={s} className="tag">{s}</span>)}
+      <div className="detail-layout">
+        <aside className="detail-facts">
+          {p.role && <div><p className="eyebrow">My role</p><p>{p.role}</p></div>}
+          <div>
+            <p className="eyebrow">Built with</p>
+            <div className="project-stack">{p.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
+          </div>
+          <div className="project-links">
+            {p.links.live && <a className="text-link" href={p.links.live} target="_blank" rel="noreferrer">Visit live site <span aria-hidden="true">↗</span></a>}
+            {p.links.github && <a className="text-link" href={p.links.github} target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>}
+          </div>
+        </aside>
+        <div className="detail-story">
+          {p.problem && <section><p className="eyebrow">The problem</p><p className="detail-problem">{p.problem}</p></section>}
+          {p.highlights && <section><p className="eyebrow">What I worked on</p><ul>{p.highlights.map((highlight) => <li key={highlight}>{highlight.replace(/^\d+\.\s*/, "")}</li>)}</ul></section>}
         </div>
-        <p style={{ marginTop: "1.2rem", display: "flex", gap: "1rem" }}>
-          {p.links.live && <a href={p.links.live} target="_blank" rel="noreferrer">Live →</a>}
-          {p.links.github && <a href={p.links.github} target="_blank" rel="noreferrer">GitHub →</a>}
-        </p>
       </div>
     </div>
   );
