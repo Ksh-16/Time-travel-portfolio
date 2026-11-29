@@ -7,16 +7,19 @@ export default function Projects() {
   const shown = active === "All" ? projects : projects.filter((p) => p.category === active);
 
   return (
-    <div className="page">
-      <p className="mono">Artifacts</p>
-      <h1 className="page-title">Projects</h1>
-      <p className="page-lead">Things I've built, from hackathons to dashboards.</p>
+    <div className="page projects-page">
+      <header className="page-intro">
+        <p className="eyebrow">A working archive</p>
+        <h1 className="page-title">Ideas, made<br /><em>tangible.</em></h1>
+        <p className="page-lead">A selection of projects and problems I’ve had the chance to work on.</p>
+      </header>
 
-      <div className="filters">
+      <div className="filters" role="group" aria-label="Filter projects by category">
         {categories.map((c) => (
           <button
             key={c}
             className={`filter${active === c ? " active" : ""}`}
+            aria-pressed={active === c}
             onClick={() => setActive(c)}
           >
             {c}
@@ -24,26 +27,35 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="grid">
-        {shown.map((p) => (
-          <article key={p.id} className="card">
-               {p.image && (
-     <img src={p.image} alt={`${p.title} screenshot`}
-       style={{ width: "100%", borderRadius: "12px", marginBottom: "1rem" }} />
-   )}
-            <p className="mono">{p.year} · {p.category}</p>
-            <h3 style={{ margin: "0.4rem 0 0.6rem", fontSize: "1.7rem" }}>{p.title}</h3>
-            <p style={{ color: "var(--text-muted)", marginBottom: "1rem" }}>{p.summary}</p>
-            <div>
-              {p.stack.map((s) => (
-                <span key={s} className="tag">{s}</span>
-              ))}
+      <p className="project-count mono">{String(shown.length).padStart(2, "0")} projects <span>·</span> {active}</p>
+      <div className="project-list">
+        {shown.map((project, index) => (
+          <article className="project-row" key={project.id}>
+            <Link to={`/projects/${project.id}`} className={`project-cover project-cover-small cover-${(index % 3) + 1}`} aria-label={`Read the ${project.title} case study`}>
+              {project.image ? (
+                <img src={project.image} alt={`${project.title} project`} />
+              ) : (
+                <>
+                  <span className="cover-index">{String(project.year)} / {String(index + 1).padStart(2, "0")}</span>
+                  <span className="cover-title">{project.title}</span>
+                  <span className="cover-rule" />
+                  <span className="cover-stack">{project.stack.slice(0, 3).join(" · ")}</span>
+                </>
+              )}
+            </Link>
+            <div className="project-row-copy">
+              <p className="mono">{project.year} <span>·</span> {project.category}</p>
+              <h2><Link to={`/projects/${project.id}`}>{project.title}</Link></h2>
+              <p className="project-summary">{project.summary}</p>
+              <div className="project-stack" aria-label="Technology stack">
+                {project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
+              </div>
+              <div className="project-links">
+                <Link to={`/projects/${project.id}`} className="text-link">Case study <span aria-hidden="true">↗</span></Link>
+                {project.links.live && <a className="text-link" href={project.links.live} target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a>}
+                {project.links.github && <a className="text-link" href={project.links.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+              </div>
             </div>
-            <p style={{ marginTop: "0.8rem", display: "flex", gap: "1rem" }}>
-                 <Link to={`/projects/${p.id}`}>Case study →</Link>
-              {p.links.live && <a href={p.links.live} target="_blank" rel="noreferrer">Live →</a>}
-              {p.links.github && <a href={p.links.github} target="_blank" rel="noreferrer">GitHub →</a>}
-            </p>
           </article>
         ))}
       </div>
