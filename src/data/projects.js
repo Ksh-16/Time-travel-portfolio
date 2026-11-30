@@ -62,7 +62,7 @@ highlights: [
     summary:
       "A centralized CSR platform connecting companies, NGOs, and administrators",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT", "Python", "yfinance", "Recharts", "Vercel", "Render"],
-    links: { live: "", github: "https://github.com/Ksh-16/FinPilot.git" },
+    links: { live: "https://fin-pilot-full-stack-website.vercel.app/", github: "https://github.com/Ksh-16/FinPilot.git" },
     image: "",   // e.g. "/projects/innovprocure.png"
   role: "Frontend Developer",
   problem: "FinPilot solves the problem of fragmented personal financial management, where users need multiple applications to track expenses, manage savings goals, plan investments, and monitor stock markets. It brings these capabilities together in one platform, helping Indian users understand their financial health and make more informed financial decisions.",

@@ -205,12 +205,9 @@ export default function Contact() {
                   transition={{ duration: reduceMotion ? 0 : 0.2 }}
                 >
                   <div className="transmit-head">
-                    <p className="mono">Send a note</p>
-                    <span className="transmit-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
+                    <p className="mono">A note for Kanishka</p>
+                    <h2>What’s on your mind?</h2>
+                    <p className="transmit-note">I’d love to hear what you’re working on.</p>
                   </div>
 
                   {/* honeypot: real visitors never see or fill this */}
@@ -224,33 +221,39 @@ export default function Contact() {
                   />
 
                   <div className="field">
-                    <input id="c-name" name="name" placeholder=" " required autoComplete="name" />
-                    <label htmlFor="c-name">Your name</label>
+                    <label htmlFor="c-name">Name</label>
+                    <input
+                      id="c-name"
+                      name="name"
+                      placeholder="Your name"
+                      required
+                      autoComplete="name"
+                    />
                   </div>
 
                   <div className="field">
+                    <label htmlFor="c-email">Email</label>
                     <input
                       id="c-email"
                       name="email"
                       type="email"
-                      placeholder=" "
+                      placeholder="you@example.com"
                       required
                       autoComplete="email"
                     />
-                    <label htmlFor="c-email">Your email</label>
                   </div>
 
                   <div className="field">
+                    <label htmlFor="c-message">Message</label>
                     <textarea
                       id="c-message"
                       name="message"
                       rows="5"
-                      placeholder=" "
+                      placeholder="Tell me a little about it..."
                       required
                       maxLength={MAX_MESSAGE}
                       onChange={(e) => setLength(e.target.value.length)}
                     />
-                    <label htmlFor="c-message">Your message</label>
                     <span className="counter mono">
                       {length}/{MAX_MESSAGE}
                     </span>
@@ -267,7 +270,7 @@ export default function Contact() {
                         <span className="spinner" aria-hidden="true" /> Sending…
                       </>
                     ) : (
-                      <>Send message {Icon.send}</>
+                      <>Send it over {Icon.send}</>
                     )}
                   </button>
 
