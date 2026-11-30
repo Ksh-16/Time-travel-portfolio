@@ -39,7 +39,7 @@ export default function Dashboard() {
           <HeroBackground variant="orbit" />
         </Suspense>
         <div className="hero-content">
-          <p className="eyebrow"><span className="pulse-dot" /> Kanishka Sharma <span className="eyebrow-divider">/</span> Developer in progress</p>
+          <p className="eyebrow"><span  /> Kanishka Sharma <span className="eyebrow-divider">/</span> Developer in progress</p>
           <h1>I build for the<br /><em>curious</em> and the useful.</h1>
           <p className="hero-copy">
             Computer science student exploring software engineering, thoughtful interfaces,

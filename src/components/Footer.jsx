@@ -9,7 +9,7 @@ export default function Footer() {
           <a href="https://linkedin.com/in/kanishka-sharma-5933a436a/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href="/Kanishka-Resume.pdf" download>Resume <span aria-hidden="true">↓</span></a>
         </div>
-        <span className="footer-year mono">© {new Date().getFullYear()}</span>
+        <span className="footer-year mono">{new Date().getFullYear()}</span>
       </div>
     </footer>
   );

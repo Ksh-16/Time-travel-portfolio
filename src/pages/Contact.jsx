@@ -122,7 +122,7 @@ export default function Contact() {
       <motion.div className="contact-grid" variants={stagger} initial="hidden" animate="show">
         <div className="contact-intro">
           <motion.p variants={rise} className="eyebrow">
-            <span className="pulse-dot" /> Return portal · Open
+            <span  /> Return portal · Open
           </motion.p>
 
           <motion.h1 variants={rise} className="page-title contact-title">
