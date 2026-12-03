@@ -138,7 +138,7 @@ Every project, achievement, and experience represents another milestone in my jo
 Computer Science Engineering Student | Aspiring Software Engineer | Web Developer | DSA Enthusiast
 
 - GitHub: [@Ksh-16](https://github.com/Ksh-16)
-- LinkedIn: [Connect with me](https://www.linkedin.com/in/kanishka-sharma/)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/kanishka-sharma-5933a436a/)
 
 ## ⭐ Support
 
