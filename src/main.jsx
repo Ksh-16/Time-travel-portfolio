@@ -7,8 +7,8 @@ import "./styles/theme.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+   <BrowserRouter basename="/Time-travel-portfolio">
+  <App />
+</BrowserRouter>
   </StrictMode>
 );
