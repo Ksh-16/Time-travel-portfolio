@@ -170,7 +170,7 @@ From exploring Data Structures and Algorithms to developing full-stack applicati
 Computer Science Engineering Student | Aspiring Software Engineer | Web Developer | DSA Enthusiast
 
 - GitHub: [@Ksh-16](https://github.com/Ksh-16)
-- LinkedIn: [Connect with me](https://www.linkedin.com/)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/kanishka-sharma-5933a436a/)
 
 ---
 
