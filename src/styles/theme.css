@@ -753,28 +753,9 @@ html[data-theme="light"] .cover-3 {
 
 .about-profile {
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: clamp(2rem, 8vw, 8rem);
   padding-bottom: 2rem;
-}
-
-.profile-figure {
-  width: min(100%, 340px);
-}
-
-.profile-figure img {
-  width: 100%;
-  max-height: 375px;
-  aspect-ratio: 4 / 4.6;
-  object-fit: cover;
-  object-position: 50% 20%;
-  filter: saturate(0.78);
-}
-
-.profile-figure figcaption {
-  padding-top: 0.8rem;
-  font-size: 0.59rem;
 }
 
 .about-aside {
@@ -1726,11 +1707,6 @@ html[data-theme="light"] .cover-3 {
     border-right: 1px solid var(--border);
   }
 
-  .about-profile {
-    grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
-    gap: 2rem;
-  }
-
   .story-timeline {
     grid-template-columns: 1fr;
     gap: 1.8rem;
@@ -1995,14 +1971,6 @@ html[data-theme="light"] .cover-3 {
   .about-profile {
     grid-template-columns: 1fr;
     gap: 2rem;
-  }
-
-  .profile-figure {
-    width: min(100%, 320px);
-  }
-
-  .profile-figure img {
-    max-height: 370px;
   }
 
   .about-aside-lead {
