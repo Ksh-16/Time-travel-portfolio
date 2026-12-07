@@ -45,7 +45,7 @@ export default function About() {
 
       <section className="about-profile">
         <figure className="profile-figure">
-          <img src="/profile_img.jpeg" alt="Kanishka Sharma" width="400" height="440" />
+          <img src="/profile_img.jpeg" alt="Kanishka Sharma" width="340" height="375" />
           <figcaption className="mono">Kanishka Sharma · CSE ’29</figcaption>
         </figure>
         <div className="about-aside">
